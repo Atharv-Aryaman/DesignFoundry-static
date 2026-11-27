@@ -1,0 +1,555 @@
+/* ==========================================================
+   PILL-DRIVEN SCANNABLE PRODUCT DETAIL MODAL DIALOG
+========================================================== */
+
+/* 1. Backdrop */
+dialog#pd::backdrop {
+  background: rgba(3, 8, 22, 0.85);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
+
+/* 2. Dialog Container */
+dialog#pd {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-2xl);
+  padding: 0;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    ),
+    rgba(8, 18, 44, 0.96);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  color: var(--text-primary);
+  width: min(880px, calc(100% - 32px));
+  max-height: calc(100% - 48px);
+  box-shadow:
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.4),
+    0 24px 64px -12px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  margin: auto;
+}
+
+dialog#pd[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. Header */
+.pd-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.pd-head-left .pd-cat-badge {
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  color: var(--primary-accent);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.pd-head-left h3 {
+  font-family: var(--font-family);
+  font-size: 1.35rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-light);
+  line-height: 1.2;
+}
+
+.pd-head-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pd-platform-pill {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pd-x {
+  font-size: 1.3rem;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-pill);
+  width: 34px;
+  height: 34px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: all var(--transition-fast);
+}
+
+.pd-x:hover {
+  transform: scale(1.08);
+  border-color: var(--primary-accent);
+  background: rgba(242, 106, 10, 0.2);
+  color: #ffffff;
+}
+
+/* 4. Body Content */
+.pd-body {
+  padding: 18px 24px;
+  overflow-y: auto;
+}
+
+/* Top Stat Strip */
+.pd-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 16px;
+}
+
+.pd-stat-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pd-stat-pill .val {
+  font-size: 13.5px;
+  font-weight: var(--fw-bold);
+  color: var(--text-head);
+}
+
+.pd-stat-pill .val.accent {
+  color: var(--primary-accent);
+}
+
+.pd-stat-pill .val.green {
+  color: #38ef7d;
+}
+
+.pd-stat-pill .lbl {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* 2-Column Bento */
+.pd-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Left Column */
+.pd-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pd-card-block {
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pd-section-label {
+  font-size: 9.5px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.07em;
+  color: var(--primary-accent);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.pd-brief-lead {
+  font-size: 12px;
+  color: #e2e8f5;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Pill Clouds */
+.pd-pill-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pd-chip {
+  padding: 4px 10px;
+  font-size: 10.5px;
+  font-family: var(--font-family-mono);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #c6d6f5;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all var(--transition-fast);
+}
+
+.pd-chip:hover {
+  background: rgba(242, 106, 10, 0.14);
+  border-color: rgba(242, 106, 10, 0.45);
+  color: #ffffff;
+}
+
+/* Right Column */
+.pd-col-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.pd-solution-card {
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: rgba(242, 106, 10, 0.07);
+  border: 1px solid rgba(242, 106, 10, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 12px;
+}
+
+.pd-solution-tag {
+  font-size: 9.5px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  color: var(--primary-accent);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Action Items (Checkmark Pills) */
+.pd-automation-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pd-auto-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.pd-auto-item i.ok {
+  color: #38ef7d;
+  font-size: 11px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.pd-auto-item strong {
+  display: block;
+  font-size: 11.5px;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.pd-auto-item span {
+  font-size: 10px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+/* Speed Comparison Row */
+.pd-speed-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.pd-speed-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  font-size: 10.5px;
+}
+
+.pd-speed-pill.legacy {
+  background: rgba(255, 77, 77, 0.07);
+  border: 1px solid rgba(255, 77, 77, 0.22);
+  color: #ffd0d0;
+}
+
+.pd-speed-pill.legacy .badge {
+  color: #ff6b6b;
+  font-weight: var(--fw-bold);
+  font-size: 9px;
+}
+
+.pd-speed-pill.ai {
+  background: rgba(56, 239, 125, 0.07);
+  border: 1px solid rgba(56, 239, 125, 0.28);
+  color: #d2fbe0;
+}
+
+.pd-speed-pill.ai .badge {
+  color: #38ef7d;
+  font-weight: var(--fw-bold);
+  font-size: 9px;
+}
+
+/* 5. Footer */
+.pd-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.pd-foot-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pd-foot .btn {
+  font-size: 11px;
+  padding: 7px 16px;
+}
+
+.pd-copy-btn {
+  font-size: 11px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+  font-family: var(--font-family-mono);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.pd-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.pd-copy-btn.copied {
+  border-color: #38ef7d;
+  color: #38ef7d;
+  background: rgba(56, 239, 125, 0.12);
+}
+
+.pd-pdf-link {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color var(--transition-fast);
+}
+
+.pd-pdf-link:hover {
+  color: var(--primary-accent);
+}
+
+.pd-foot-right {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pd-foot-right .pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38ef7d;
+  box-shadow: 0 0 8px #38ef7d;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .pd-stat-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pd-grid-2col {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* ==========================================================
+   LIGHT THEME: PRODUCT DOSSIER MODAL DIALOG
+========================================================== */
+:root[data-theme="light"] dialog#pd {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(245, 248, 255, 0.96) 100%
+  );
+  border: 1px solid rgba(11, 31, 77, 0.14);
+  box-shadow:
+    inset 0 1px 1.5px 0 #ffffff,
+    0 24px 64px -12px rgba(11, 31, 77, 0.2);
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] dialog#pd::backdrop {
+  background: rgba(11, 31, 77, 0.35);
+}
+
+:root[data-theme="light"] .pd-head {
+  border-bottom: 1px solid rgba(11, 31, 77, 0.08);
+  background: rgba(11, 31, 77, 0.02);
+}
+
+:root[data-theme="light"] .pd-head-left h3 {
+  color: var(--text-head);
+}
+
+:root[data-theme="light"] .pd-platform-pill {
+  background: rgba(11, 31, 77, 0.05);
+  border: 1px solid rgba(11, 31, 77, 0.12);
+  color: #4a5568;
+}
+
+:root[data-theme="light"] .pd-x {
+  background: rgba(11, 31, 77, 0.05);
+  border: 1px solid rgba(11, 31, 77, 0.14);
+  color: #0b1f4d;
+}
+
+:root[data-theme="light"] .pd-x:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+:root[data-theme="light"] .pd-stat-strip {
+  border-bottom: 1px solid rgba(11, 31, 77, 0.08);
+}
+
+:root[data-theme="light"] .pd-stat-pill {
+  background: rgba(11, 31, 77, 0.03);
+  border: 1px solid rgba(11, 31, 77, 0.08);
+}
+
+:root[data-theme="light"] .pd-stat-pill .val {
+  color: var(--text-head);
+}
+
+:root[data-theme="light"] .pd-stat-pill .lbl {
+  color: #718096;
+}
+
+:root[data-theme="light"] .pd-card-block {
+  background: rgba(11, 31, 77, 0.02);
+  border: 1px solid rgba(11, 31, 77, 0.08);
+}
+
+:root[data-theme="light"] .pd-brief-lead {
+  color: var(--text-head);
+}
+
+:root[data-theme="light"] .pd-chip {
+  background: #ffffff;
+  border: 1px solid rgba(11, 31, 77, 0.12);
+  color: #4a5568;
+}
+
+:root[data-theme="light"] .pd-solution-card {
+  background: rgba(11, 31, 77, 0.02);
+  border: 1px solid rgba(11, 31, 77, 0.08);
+}
+
+:root[data-theme="light"] .pd-auto-item strong {
+  color: var(--text-head);
+}
+
+:root[data-theme="light"] .pd-auto-item span {
+  color: #4a5568;
+}
+
+:root[data-theme="light"] .pd-foot {
+  border-top: 1px solid rgba(11, 31, 77, 0.08);
+  background: rgba(11, 31, 77, 0.02);
+}
+
+:root[data-theme="light"] .pd-copy-btn {
+  background: #ffffff;
+  border: 1px solid rgba(11, 31, 77, 0.16);
+  color: var(--text-head);
+}
+
+:root[data-theme="light"] .pd-foot-right {
+  color: #718096;
+}
+
+/* Speed Comparison Badges in Light Mode */
+:root[data-theme="light"] .pd-speed-pill.legacy {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  color: #7f1d1d;
+  font-weight: var(--fw-semibold);
+}
+
+:root[data-theme="light"] .pd-speed-pill.legacy .badge {
+  color: #dc2626;
+  font-weight: var(--fw-bold);
+}
+
+:root[data-theme="light"] .pd-speed-pill.ai {
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  color: #14532d;
+  font-weight: var(--fw-semibold);
+}
+
+:root[data-theme="light"] .pd-speed-pill.ai .badge {
+  color: #16a34a;
+  font-weight: var(--fw-bold);
+}
+
+:root[data-theme="light"] .pd-pdf-link {
+  color: #4a5568;
+}
+
+:root[data-theme="light"] .pd-pdf-link:hover {
+  color: var(--primary-accent);
+}

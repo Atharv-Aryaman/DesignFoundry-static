@@ -1,0 +1,267 @@
+/* ==========================================================
+   SECTION 02: THE CHALLENGE / PROBLEM (MATCHING PHOTO 1)
+   Single-Column Centered Presentation:
+   - Two-Tone Heading (Navy Base + Industrial Orange Accent)
+   - 4-Card Visual Engineering Flow
+   - Hero-Style Connecting Vector Glass Arrows
+   - Bottom Takeaway: "The entire process can take several days!"
+========================================================== */
+
+.problem-section {
+  position: relative;
+  width: 100%;
+}
+
+/* Master Centered Container */
+.prob-center-container {
+  width: min(1340px, 100%); /* Overrides .wrap's 1200px cap */
+  max-width: 1340px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary-accent);
+  background: rgba(242, 106, 10, 0.08);
+  border: 1px solid rgba(242, 106, 10, 0.22);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+/* 1. Main Headline with Two-Tone Styling */
+.prob-flow-title {
+  font-family: var(--font-family);
+  font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+  font-weight: 700;
+  color: var(--text-head);
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  margin: 0 0 14px 0;
+  text-wrap: balance;
+}
+
+:root[data-theme="light"] .prob-flow-title {
+  color: #0b1f4d; /* Deep Navy */
+}
+
+/* The Brand Orange Accent */
+.prob-accent-text {
+  color: var(--primary-accent) !important;
+  font-style: normal;
+}
+
+/* 2. Subtitle Value Statement */
+.prob-flow-subtitle {
+  font-family: var(--font-family);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  /* max-width: 680px; */
+  margin: 0 auto 48px auto;
+  text-wrap: balance;
+}
+
+:root[data-theme="light"] .prob-flow-subtitle {
+  color: #334155;
+}
+
+/* 3. Horizontal 5-Card Process Flow */
+.prob-flow-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* Process Card Styling */
+.prob-flow-card {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow:
+    0 10px 28px -6px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s ease;
+}
+
+.prob-flow-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 18px 40px -8px rgba(0, 0, 0, 0.18),
+    0 0 0 1.5px rgba(242, 106, 10, 0.35);
+  z-index: 3;
+}
+
+/* All 5 cards share uniform proportions */
+.prob-flow-card.prob-flow-card-bom {
+  flex: 1 1 0;
+}
+
+/* Card Image (Fills Card Seamlessly) */
+.prob-flow-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================
+   HERO-STYLE VECTOR GLASS CONNECTING ARROWS
+========================================================== */
+.prob-flow-arrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.prob-flow-arrow-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(242, 106, 10, 0.18) 0%,
+    rgba(242, 106, 10, 0.06) 100%
+  );
+  border: 1.5px solid rgba(242, 106, 10, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-accent);
+  box-shadow:
+    0 2px 12px rgba(242, 106, 10, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.prob-flow-arrow-svg {
+  width: 17px;
+  height: 17px;
+  color: var(--primary-accent);
+  transition: transform 0.25s ease;
+}
+
+.prob-flow-row:hover .prob-flow-arrow-svg {
+  transform: translateX(2px);
+}
+
+.prob-flow-row:hover .prob-flow-arrow-badge {
+  border-color: var(--primary-accent);
+  box-shadow: 0 4px 18px rgba(242, 106, 10, 0.45);
+}
+
+/* 4. Bottom Prominent Callout */
+.prob-flow-callout {
+  font-family: var(--font-family);
+  font-size: clamp(1.4rem, 2.3vw, 1.95rem);
+  font-weight: 700;
+  color: var(--text-head);
+  letter-spacing: -0.015em;
+  margin: 48px auto 0 auto;
+  text-align: center;
+}
+
+:root[data-theme="light"] .prob-flow-callout {
+  color: #0b1f4d;
+}
+
+/* ==========================================================
+   DARK THEME REFINEMENT
+========================================================== */
+:root[data-theme="dark"] .prob-flow-card {
+  background: #ffffff;
+  box-shadow:
+    0 14px 32px -4px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="dark"] .prob-flow-card:hover {
+  box-shadow:
+    0 22px 48px -6px rgba(0, 0, 0, 0.75),
+    0 0 0 2px rgba(242, 106, 10, 0.6);
+}
+
+/* ==========================================================
+   RESPONSIVENESS (MOBILE & TABLET ADAPTATION)
+========================================================== */
+@media (max-width: 860px) {
+  .prob-flow-title {
+    font-size: clamp(1.65rem, 6.2vw, 2.3rem);
+  }
+
+  .prob-flow-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  /* Hide inter-card arrows when wrapped into grid */
+  .prob-flow-arrow {
+    display: none;
+  }
+
+  .prob-flow-card,
+  .prob-flow-card.prob-flow-card-bom {
+    width: 100%;
+    max-width: 240px;
+    margin-inline: auto;
+    border-radius: 12px;
+  }
+
+  .prob-flow-subtitle {
+    font-size: 0.94rem;
+    margin-bottom: 28px;
+  }
+
+  .prob-flow-callout {
+    font-size: clamp(1.2rem, 4.5vw, 1.55rem);
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .prob-flow-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .prob-flow-card,
+  .prob-flow-card.prob-flow-card-bom {
+    max-width: 100%;
+  }
+
+  /* Center the 5th card cleanly on the last row */
+  .prob-flow-card:last-child {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 5px);
+  }
+}

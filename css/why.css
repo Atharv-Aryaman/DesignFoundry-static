@@ -1,0 +1,599 @@
+/* ==========================================================
+   WHY IT MATTERS - BEFORE VS AFTER TRANSFORMATION
+========================================================== */
+
+.why {
+  background: transparent;
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  padding-block: clamp(48px, 6vh, 72px) !important;
+  position: relative !important;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: var(--space-3xl, 48px);
+  align-items: center;
+  width: min(var(--max-width), calc(100% - var(--gutter) * 2));
+  margin: 0 auto;
+}
+
+/* ==========================================
+   LEFT COLUMN: HEADLINE & STATEMENT
+========================================== */
+
+.why-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+
+.why-copy .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-xs);
+  letter-spacing: 0.08em;
+  color: var(--primary-accent);
+  margin-bottom: 12px;
+}
+
+.why-copy h2 {
+  font-family: var(--font-family);
+  font-size: clamp(2.2rem, 3.8vw, 3.1rem);
+  line-height: 1.15;
+  color: var(--text-head);
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+
+.why-copy h2 em {
+  font-style: normal;
+  color: var(--primary-accent);
+}
+
+.why-lead-text {
+  font-size: var(--font-base);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 34em;
+  margin: 0;
+}
+
+/* Single High-Impact Stat Callout */
+.why-impact-stat {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  border-radius: var(--radius-xl);
+  background: rgba(242, 106, 10, 0.06);
+  border: 1px solid rgba(242, 106, 10, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  max-width: 36em;
+}
+
+.why-impact-stat .impact-val {
+  font-family: var(--font-family-mono);
+  font-size: 2.2rem;
+  font-weight: var(--fw-bold);
+  color: var(--primary-accent);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.why-impact-stat .impact-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================
+   RIGHT COLUMN: COMPARISON SLATS
+========================================== */
+
+.why-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cmp-card {
+  padding: 18px 22px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 10px 28px -8px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cmp-card:hover {
+  transform: translateY(-4px);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    ),
+    rgba(12, 26, 58, 0.94);
+  border-color: rgba(242, 106, 10, 0.65);
+  box-shadow:
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.6),
+    0 20px 44px -10px rgba(0, 0, 0, 0.65),
+    0 0 20px 0 rgba(242, 106, 10, 0.28);
+}
+
+.cmp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cmp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  color: var(--primary-accent);
+}
+
+/* Before ──► After Horizontal Grid */
+.cmp-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.cmp-box {
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cmp-desc {
+  font-size: var(--font-xs);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.cmp-pill-label {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Legacy Box */
+.cmp-past {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.cmp-past .cmp-pill-label {
+  color: var(--text-muted);
+}
+
+.cmp-past .cmp-pill-label i {
+  color: #ef4444; /* Crisp red indicator */
+}
+
+.cmp-past .cmp-desc {
+  color: var(--text-secondary);
+}
+
+/* Arrow Bridge */
+.cmp-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cmp-arrow-bubble {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: rgba(242, 106, 10, 0.15);
+  border: 1px solid rgba(242, 106, 10, 0.45);
+  color: var(--primary-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  box-shadow: 0 0 10px rgba(242, 106, 10, 0.35); /* Ambient orange glow */
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Vibrant Glowing Flare when Card is Hovered */
+.cmp-card:hover .cmp-arrow-bubble {
+  background: var(--primary-accent);
+  border-color: #ff9a35;
+  color: #ffffff;
+  transform: translateX(4px) scale(1);
+  box-shadow:
+    0 0 18px rgba(242, 106, 10, 0.9),
+    0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+/* With AI Box */
+.cmp-now {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+.cmp-now .cmp-pill-label {
+  color: var(--primary-accent);
+  font-weight: var(--fw-semibold);
+}
+
+.cmp-now .cmp-pill-label i {
+  color: var(--primary-accent); /* Crisp orange indicator */
+}
+
+.cmp-now .cmp-desc {
+  color: var(--text-head);
+  font-weight: var(--fw-medium);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 960px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 680px) {
+  .cmp-flow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .cmp-arrow-bubble {
+    transform: rotate(90deg);
+  }
+}
+
+/* ==========================================
+   LIGHT THEME SUPPORT
+========================================== */
+
+:root[data-theme="light"] .why-impact-stat {
+  background: rgba(242, 106, 10, 0.08);
+  border-color: rgba(242, 106, 10, 0.3);
+}
+
+:root[data-theme="light"] .cmp-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f7f9fd 100%);
+  border: 1px solid rgba(11, 31, 77, 0.12);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 8px 24px -6px rgba(11, 31, 77, 0.06);
+}
+
+:root[data-theme="light"] .cmp-past {
+  background: rgba(11, 31, 77, 0.02);
+  border-color: rgba(11, 31, 77, 0.12);
+}
+
+:root[data-theme="light"] .cmp-past .cmp-desc {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .cmp-now {
+  background: #ffffff;
+  border-color: rgba(11, 31, 77, 0.14);
+}
+
+:root[data-theme="light"] .cmp-now .cmp-desc {
+  color: #0b1f4d;
+}
+
+:root[data-theme="light"] .cmp-card:hover {
+  transform: translateY(-4px);
+  background: #ffffff !important;
+  border-color: rgba(242, 106, 10, 0.65) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 16px 36px -8px rgba(11, 31, 77, 0.12),
+    0 0 18px rgba(242, 106, 10, 0.2) !important;
+}
+
+/* Arrow Bubble in Light Mode */
+:root[data-theme="light"] .cmp-arrow-bubble {
+  background: rgba(242, 106, 10, 0.12);
+  border: 1px solid rgba(242, 106, 10, 0.45);
+  color: var(--primary-accent);
+  box-shadow: 0 0 8px rgba(242, 106, 10, 0.25);
+}
+
+:root[data-theme="light"] .cmp-card:hover .cmp-arrow-bubble {
+  background: var(--primary-accent);
+  border-color: var(--primary-accent);
+  color: #ffffff;
+  transform: translateX(4px) scale(1.12);
+  box-shadow:
+    0 0 16px rgba(242, 106, 10, 0.8),
+    0 4px 12px rgba(242, 106, 10, 0.3);
+}
+
+/* ==========================================================
+   PHOTO 1: DATAFLOW PIPELINE CARD (ENGINEERING TO PRODUCTION)
+========================================================== */
+
+.engine-pipeline-card {
+  width: 100%;
+  padding: 24px 28px;
+  border-radius: var(--radius-2xl);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.065) 0%,
+      rgba(255, 255, 255, 0.018) 100%
+    ),
+    rgba(8, 18, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.35),
+    0 20px 48px -12px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Card Header */
+.pipe-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 4px;
+}
+
+.pipe-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.pipe-card-title h3 {
+  font-size: 1.25rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-head);
+  margin: 0;
+}
+
+/* Status Badges */
+.pipe-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9.5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.pipe-status-badge.automated {
+  background: rgba(56, 239, 125, 0.12);
+  border: 1px solid rgba(56, 239, 125, 0.35);
+  color: #38ef7d;
+}
+
+.pipe-status-badge.processing {
+  background: rgba(242, 106, 10, 0.15);
+  border: 1px solid rgba(242, 106, 10, 0.5);
+  color: #ff9d54;
+}
+
+/* Stage Blocks (01 & 03) */
+.pipe-stage-label {
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  color: var(--primary-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.pipe-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.pipe-sub-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 10px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  transition: all var(--transition-fast);
+}
+
+.pipe-sub-item i {
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+
+.pipe-sub-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(242, 106, 10, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Connecting Arrows */
+.pipe-flow-connector {
+  display: grid;
+  place-items: center;
+  padding: 2px 0;
+}
+
+.pipe-flow-arrow {
+  color: var(--primary-accent);
+  font-size: 16px;
+  font-weight: bold;
+  animation: pipeArrowPulse 2s ease-in-out infinite;
+}
+
+@keyframes pipeArrowPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px);
+  }
+}
+
+/* Stage 02: DesignFoundry Engine (Hero Stage) */
+.pipe-stage-core {
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: rgba(242, 106, 10, 0.08);
+  border: 1.5px solid rgba(242, 106, 10, 0.55);
+  box-shadow: 0 0 20px rgba(242, 106, 10, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pipe-core-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pipe-core-tag {
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  color: var(--primary-accent);
+}
+
+.pipe-core-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pipe-core-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: rgba(242, 106, 10, 0.18);
+  border: 1px solid rgba(242, 106, 10, 0.5);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: var(--primary-accent);
+  flex-shrink: 0;
+}
+
+.pipe-core-info h4 {
+  font-size: 0.95rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-head);
+  margin: 0 0 3px 0;
+}
+
+.pipe-core-info p {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================
+   LIGHT MODE HARMONY (Dataflow Pipeline)
+========================================================== */
+
+:root[data-theme="light"] .engine-pipeline-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(244, 248, 255, 0.94) 100%
+  ) !important;
+  border: 1px solid rgba(11, 31, 77, 0.14) !important;
+  box-shadow:
+    inset 0 1px 1px 0 #ffffff,
+    0 20px 48px -12px rgba(11, 31, 77, 0.1) !important;
+}
+
+:root[data-theme="light"] .pipe-sub-item {
+  background: rgba(11, 31, 77, 0.04);
+  border: 1px solid rgba(11, 31, 77, 0.12);
+  color: var(--text-head);
+}
+
+:root[data-theme="light"] .pipe-sub-item:hover {
+  background: #ffffff;
+  border-color: rgba(242, 106, 10, 0.5);
+}
+
+:root[data-theme="light"] .pipe-sub-item i {
+  color: var(--text-head);
+}
+
+:root[data-theme="light"] .pipe-stage-core {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 250, 245, 0.95) 0%,
+    rgba(255, 242, 232, 0.9) 100%
+  );
+  border: 1.5px solid rgba(242, 106, 10, 0.7);
+  box-shadow: 0 4px 16px rgba(242, 106, 10, 0.15);
+}
+
+:root[data-theme="light"] .pipe-status-badge.automated {
+  background: rgba(29, 122, 59, 0.1);
+  border-color: rgba(29, 122, 59, 0.3);
+  color: #1d7a3b;
+}
+
+:root[data-theme="light"] .pipe-status-badge.processing {
+  background: rgba(242, 106, 10, 0.12);
+  border-color: rgba(242, 106, 10, 0.5);
+  color: #c24e00;
+}

@@ -1,0 +1,785 @@
+/* ==========================================================
+   SECTION 02: THE SOLUTION (#answers)
+   Uses Global Design Tokens from variables.css & site.css
+   (Zero per-file dark-mode overrides needed)
+   ========================================================== */
+
+.answers-section {
+  position: relative;
+  width: 100%;
+}
+
+.ans-center-container {
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header Block */
+.ans-head-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 840px;
+  margin-bottom: var(--space-2xl);
+}
+
+.ans-head-block .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary-accent);
+  background: var(--accent-soft-bg);
+  border: 1px solid var(--accent-soft-border);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  margin-bottom: var(--space-md);
+}
+
+.ans-title-headline {
+  font-family: var(--font-family);
+  font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+  line-height: 1.16;
+  color: var(--text-head);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-lg);
+  text-wrap: balance;
+}
+
+.ans-accent-text {
+  color: var(--primary-accent);
+  font-style: normal;
+}
+
+.ans-intro-text {
+  font-size: var(--font-lg);
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 700px;
+  margin: 0 auto var(--space-xl) auto;
+  text-wrap: balance;
+}
+
+/* ==========================================================
+   UNIFIED STAGE CARD (CONVENTIONAL <-> DESIGNFOUNDRY)
+   ========================================================== */
+.ans-unified-stage {
+  width: 100%;
+  max-width: 960px;
+  border-radius: var(--radius-2xl);
+  padding: 28px 36px 26px;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--surface-stage);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-glass);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 1. Upper Mode Switcher Pills inside Parent Pill */
+.ans-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.ans-mode-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: var(--font-family);
+  font-size: var(--font-md);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.ans-mode-tab:hover {
+  color: var(--text-head);
+}
+
+.ans-mode-tab.is-active {
+  background: var(--surface-stage);
+  border-color: var(--border-subtle);
+  color: var(--text-head);
+  font-weight: var(--fw-semibold);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.ans-tab-df.is-active {
+  background: var(--accent-soft-bg);
+  border-color: var(--accent-soft-border);
+  color: var(--primary-accent);
+}
+
+/* Animated Tapping Finger Cue on DesignFoundry Pill */
+.core-tap-cue {
+  position: absolute;
+  bottom: -14px;
+  right: -6px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.tap-hand-svg {
+  position: relative;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.24));
+  transform-origin: center center;
+  animation: tapFingerPress 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.tap-hand-path {
+  fill: var(--on-accent);
+  stroke: var(--tap-hand-stroke);
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.tap-hand-creases {
+  stroke: var(--tap-hand-stroke);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.tap-ripple {
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.8px solid var(--primary-accent);
+  opacity: 0;
+  animation: tapRippleExpand 1.8s ease-out infinite;
+}
+
+.tap-ripple.r2 {
+  animation-delay: 0.22s;
+}
+
+.ans-unified-stage[data-mode="designfoundry"] .core-tap-cue {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+@keyframes tapFingerPress {
+  0%,
+  100% {
+    transform: translate(3px, 4px) rotate(-12deg) scale(1);
+  }
+  35% {
+    transform: translate(0, 0) rotate(-12deg) scale(1.04);
+  }
+  52% {
+    transform: translate(0, 2px) rotate(-12deg) scale(0.88);
+  }
+  70% {
+    transform: translate(2px, 3px) rotate(-12deg) scale(1);
+  }
+}
+
+@keyframes tapRippleExpand {
+  0%,
+  45% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* 2. Workflow Process Visual (Grid-Stacked Crossfade) */
+.ans-stage-visual {
+  display: grid;
+  align-items: center;
+  min-height: 92px;
+}
+
+.ans-view {
+  grid-area: 1 / 1;
+  width: 100%;
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.42s;
+}
+
+/* State A: Conventional 5-Step Row (Proper Flow Cards) */
+.ans-view-conv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.conv-step {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border-radius: var(--radius-xl);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  color: var(--text-head);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.conv-step:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-soft-border);
+}
+
+.conv-step i {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-head);
+}
+
+.conv-step span {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+
+.conv-arrow {
+  font-size: 1rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* State B: DesignFoundry Automated Row (Compact Left Card + Arrow + Generous Right Card) */
+.ans-view-df {
+  display: grid;
+  grid-template-columns: auto minmax(48px, 1fr) 1.2fr;
+  align-items: stretch;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.df-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 82px;
+  padding: 10px 12px;
+  border-radius: var(--radius-xl);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.df-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--primary-accent);
+  color: var(--on-accent);
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: var(--fw-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(242, 106, 10, 0.28);
+}
+
+.df-arrow {
+  font-size: 1.05rem;
+  color: var(--primary-accent);
+  flex-shrink: 0;
+}
+
+.df-mini-steps {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.df-mini-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 46px;
+  padding: 8px 9px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-stage);
+  border: 1px solid var(--border-subtle);
+}
+
+.df-mini-item i {
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--text-head);
+}
+
+.df-mini-item span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-weight: var(--fw-medium);
+}
+
+/* Hero-Style Circular Glass Arrow Badge */
+.df-connector {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.df-arrow-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(242, 106, 10, 0.16) 0%,
+    rgba(242, 106, 10, 0.05) 100%
+  );
+  border: 1.5px solid rgba(242, 106, 10, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-accent);
+  box-shadow: 0 4px 16px rgba(242, 106, 10, 0.25);
+  transition: transform var(--transition-fast);
+}
+
+.df-arrow-svg {
+  width: 18px;
+  height: 18px;
+  color: var(--primary-accent);
+}
+
+.df-ready-box {
+  height: 100%;
+  min-height: 82px;
+  padding: 16px 22px;
+  border-radius: var(--radius-xl);
+  background: var(--accent-soft-bg);
+  border: 1px solid var(--accent-soft-border);
+  box-shadow: 0 6px 20px rgba(242, 106, 10, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--primary-accent);
+}
+
+.df-ready-box i {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.df-ready-box span {
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+}
+
+/* Mode Switching Transitions */
+.ans-unified-stage[data-mode="conventional"] .ans-view-conv {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ans-unified-stage[data-mode="conventional"] .ans-view-df {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ans-unified-stage[data-mode="designfoundry"] .ans-view-conv {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ans-unified-stage[data-mode="designfoundry"] .ans-view-df {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Staggered Pop-In when switching to DesignFoundry */
+.ans-unified-stage[data-mode="designfoundry"] .df-badge {
+  animation: dfPopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ans-unified-stage[data-mode="designfoundry"] .df-mini-steps {
+  animation: dfPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.ans-unified-stage[data-mode="designfoundry"] .df-ready-box {
+  animation: dfPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+@keyframes dfPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 3. Progress Bar & Time Labels */
+.ans-progress-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ans-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  position: relative;
+}
+
+.ans-progress-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--status-danger, #ef4444);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+  transition:
+    width 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.ans-unified-stage[data-mode="designfoundry"] .ans-progress-fill {
+  width: 10%;
+  background: var(--status-success, #10b981);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+}
+
+.ans-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 24px;
+}
+
+.ans-time-left {
+  display: grid;
+  text-align: left;
+}
+
+.time-conv,
+.time-df {
+  grid-area: 1 / 1;
+  font-size: 0.98rem;
+  font-weight: var(--fw-medium);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.time-conv {
+  color: var(--status-danger, #ef4444);
+  font-weight: var(--fw-semibold);
+}
+
+.time-df {
+  color: var(--status-success, #10b981);
+  font-weight: var(--fw-semibold);
+}
+
+.ans-unified-stage[data-mode="conventional"] .time-conv {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ans-unified-stage[data-mode="conventional"] .time-df {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.ans-unified-stage[data-mode="designfoundry"] .time-conv {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.ans-unified-stage[data-mode="designfoundry"] .time-df {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.speed-df {
+  font-size: 0.98rem;
+  font-weight: var(--fw-semibold);
+  color: var(--status-success, #10b981);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.35s ease 0.15s,
+    transform 0.35s ease 0.15s;
+}
+
+.ans-unified-stage[data-mode="designfoundry"] .speed-df {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 4. Bottom Full-Width Toggle Action */
+.ans-stage-footer {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ans-stage-action {
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Orange Primary CTA in Both Modes */
+.ans-stage-action,
+.ans-unified-stage[data-mode="conventional"] .ans-stage-action,
+.ans-unified-stage[data-mode="designfoundry"] .ans-stage-action {
+  background: linear-gradient(180deg, #ff8229 0%, var(--primary-accent) 100%);
+  color: var(--on-accent, #ffffff);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 18px rgba(242, 106, 10, 0.32);
+}
+
+.ans-stage-action:hover,
+.ans-unified-stage[data-mode="conventional"] .ans-stage-action:hover,
+.ans-unified-stage[data-mode="designfoundry"] .ans-stage-action:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(
+    180deg,
+    #ff9145 0%,
+    var(--primary-accent-hover) 100%
+  );
+  box-shadow: 0 10px 26px rgba(242, 106, 10, 0.45);
+  color: var(--on-accent, #ffffff);
+}
+
+.action-conv,
+.action-df {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ans-unified-stage[data-mode="conventional"] .action-df {
+  display: none;
+}
+
+.ans-unified-stage[data-mode="designfoundry"] .action-conv {
+  display: none;
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN
+   ========================================================== */
+@media (max-width: 768px) {
+  .ans-head-block {
+    margin-bottom: var(--space-lg);
+  }
+
+  .ans-title-headline {
+    font-size: clamp(1.65rem, 6.2vw, 2.3rem);
+    margin-bottom: var(--space-sm);
+  }
+
+  .ans-intro-text {
+    font-size: 0.94rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .ans-unified-stage {
+    padding: 18px 14px 16px;
+    gap: 16px;
+    border-radius: var(--radius-xl);
+  }
+
+  .ans-view-conv {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 2px 0;
+  }
+
+  .conv-arrow {
+    display: none;
+  }
+
+  .conv-step {
+    min-width: 0;
+    padding: 12px 8px;
+    gap: 6px;
+    border-radius: var(--radius-lg);
+  }
+
+  .conv-step i {
+    font-size: 1.25rem;
+  }
+
+  .conv-step span {
+    font-size: 0.76rem;
+  }
+
+  .ans-view-df {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .df-cluster {
+    justify-content: center;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .df-badge {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+
+  .df-mini-steps {
+    padding: 8px 10px;
+    gap: 10px;
+  }
+
+  .df-mini-item i {
+    font-size: 1.15rem;
+  }
+
+  .df-connector {
+    width: auto;
+    height: auto;
+    margin: 2px auto;
+  }
+
+  .df-arrow-badge {
+    width: 36px;
+    height: 36px;
+  }
+
+  .df-arrow-svg {
+    width: 15px;
+    height: 15px;
+    transform: rotate(90deg);
+  }
+
+  .df-ready-box {
+    min-height: 64px;
+    padding: 12px 16px;
+  }
+
+  .ans-stage-footer {
+    padding-top: 14px;
+  }
+
+  .ans-stage-action {
+    padding: 11px 16px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ans-mode-tab {
+    padding: 6px 14px;
+    font-size: var(--font-sm);
+  }
+
+  .ans-view-conv {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .conv-step:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .df-cluster {
+    flex-wrap: wrap;
+  }
+}

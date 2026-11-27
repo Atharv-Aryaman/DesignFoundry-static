@@ -1,0 +1,315 @@
+/* ==========================================================
+   FAQS: PERMANENT BENTO CARDS MATRIX & FILTER SYSTEM
+========================================================== */
+
+.faq {
+    background-color: transparent;
+    position: relative;
+    padding-block: var(--space-3xl);
+}
+
+/* ==========================================================
+   1. SEARCH TOOLBAR (CENTERED SINGLE INPUT)
+========================================================== */
+
+.faq-toolbar {
+    max-width: 680px;
+    margin: 0 auto var(--space-md);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.faq-search-wrap {
+    position: relative;
+    width: 100%;
+}
+
+    .faq-search-wrap i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--primary-accent);
+        font-size: var(--font-sm);
+        pointer-events: none;
+    }
+
+.faq-search-input {
+    width: 100%;
+    padding: 12px 20px 12px 46px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: var(--font-sm);
+    outline: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    transition: all var(--transition-fast);
+}
+
+    .faq-search-input:focus {
+        border-color: var(--primary-accent);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 16px rgba(242, 106, 10, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .faq-search-input::placeholder {
+        color: var(--text-secondary);
+    }
+
+/* ==========================================================
+   2. CATEGORY FILTER PILLS
+========================================================== */
+
+.faq-filter-bar {
+    max-width: 980px;
+    margin: 0 auto var(--space-2xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.faq-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 15px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-secondary);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-xs);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+    .faq-filter-pill:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    .faq-filter-pill.active {
+        background: rgba(242, 106, 10, 0.18);
+        border-color: var(--primary-accent);
+        color: #ffffff;
+        box-shadow: 0 0 14px rgba(242, 106, 10, 0.35);
+    }
+
+    .faq-filter-pill .pill-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--primary-accent);
+        box-shadow: 0 0 6px var(--primary-accent);
+    }
+
+    .faq-filter-pill .pill-count {
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.1);
+        font-size: 10px;
+        line-height: 1.2;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .faq-filter-pill.active .pill-count {
+        background: rgba(242, 106, 10, 0.35);
+        color: #ffffff;
+    }
+
+/* ==========================================================
+   3. BENTO CARDS MATRIX
+========================================================== */
+
+.faq-bento-container {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.faq-cards-matrix {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.matrix-card {
+    padding: 26px 28px;
+    border-radius: var(--radius-2xl);
+    background: linear-gradient( 135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100% ), rgba(8, 17, 38, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 16px 36px -8px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+    .matrix-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(242, 106, 10, 0.65);
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 20px 42px -10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(242, 106, 10, 0.15);
+    }
+
+/* Card Header */
+.matrix-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.matrix-card-tag {
+    color: var(--primary-accent);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+}
+
+.matrix-card-icon {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    transition: color var(--transition-fast);
+}
+
+.matrix-card:hover .matrix-card-icon {
+    color: var(--primary-accent);
+}
+
+/* Card Content */
+.matrix-card h3 {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+}
+
+.matrix-card p {
+    font-size: var(--font-sm);
+    color: #a4b6d9;
+    line-height: 1.6;
+    margin: 0 0 16px 0;
+    flex-grow: 1;
+}
+
+/* Specification Chips */
+.matrix-card-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+    .matrix-card-chips span {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #c0cdf0;
+        font-family: var(--font-family-mono);
+        font-size: 11px;
+        letter-spacing: 0.02em;
+    }
+
+/* Empty State */
+.faq-empty-state {
+    grid-column: span 2;
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-2xl);
+}
+
+    .faq-empty-state i {
+        font-size: 2rem;
+        color: var(--primary-accent);
+        margin-bottom: 12px;
+        display: inline-block;
+    }
+
+    .faq-empty-state p {
+        color: var(--text-secondary);
+        margin: 0;
+        font-size: var(--font-sm);
+    }
+
+/* Responsive */
+@media (max-width: 820px) {
+    .faq-cards-matrix {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-empty-state {
+        grid-column: span 1;
+    }
+}
+
+/* ==========================================================
+   LIGHT THEME HARMONIZATION
+========================================================== */
+
+:root[data-theme="light"] .matrix-card {
+    background: #ffffff;
+    border: 1px solid rgba(11, 31, 77, 0.12);
+    box-shadow: inset 0 1px 0 #ffffff, 0 10px 26px -6px rgba(11, 31, 77, 0.07);
+}
+
+    :root[data-theme="light"] .matrix-card:hover {
+        border-color: var(--primary-accent);
+        box-shadow: 0 16px 36px -8px rgba(11, 31, 77, 0.12), 0 0 16px rgba(242, 106, 10, 0.15);
+    }
+
+    :root[data-theme="light"] .matrix-card h3 {
+        color: #0b1f4d;
+    }
+
+    :root[data-theme="light"] .matrix-card p {
+        color: #4a5568;
+    }
+
+:root[data-theme="light"] .matrix-card-chips {
+    border-top-color: rgba(11, 31, 77, 0.08);
+}
+
+    :root[data-theme="light"] .matrix-card-chips span {
+        background: rgba(11, 31, 77, 0.05);
+        border-color: rgba(11, 31, 77, 0.12);
+        color: #0b1f4d;
+    }
+
+:root[data-theme="light"] .faq-search-input {
+    background: #ffffff;
+    border-color: rgba(11, 31, 77, 0.18);
+    color: #0b1f4d;
+    box-shadow: inset 0 1px 2px rgba(11, 31, 77, 0.05);
+}
+
+:root[data-theme="light"] .faq-filter-pill {
+    background: rgba(11, 31, 77, 0.04);
+    border-color: rgba(11, 31, 77, 0.14);
+    color: #4a5568;
+}
+
+    :root[data-theme="light"] .faq-filter-pill:hover {
+        background: rgba(11, 31, 77, 0.08);
+        color: #0b1f4d;
+    }
+
+    :root[data-theme="light"] .faq-filter-pill.active {
+        background: rgba(242, 106, 10, 0.12);
+        border-color: var(--primary-accent);
+        color: var(--primary-accent);
+    }
