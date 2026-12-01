@@ -611,7 +611,7 @@
 
 .cust-partner-logo {
   max-width: 100%;
-  max-height: 92px;
+  max-height: 76px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -619,7 +619,7 @@
 }
 
 .cust-partner-logo--tall {
-  max-height: 110px;
+  max-height: 92px;
 }
 
 @media (max-width: 768px) {
