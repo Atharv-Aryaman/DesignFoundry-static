@@ -575,22 +575,22 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 26px 32px;
-  max-width: 1180px;
+  gap: 20px 24px;
+  max-width: 920px;
   width: 100%;
   margin: 14px auto 0;
   padding: 0 24px;
 }
 
 .cust-partner-card {
-  flex: 0 1 calc(33.333% - 24px);
-  min-width: 280px;
-  max-width: 360px;
-  height: 144px;
+  flex: 0 1 calc(33.333% - 20px);
+  min-width: 220px;
+  max-width: 270px;
+  height: 108px;
   background: #ffffff;
   border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 18px;
-  padding: 20px 28px;
+  border-radius: 14px;
+  padding: 16px 22px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -611,7 +611,7 @@
 
 .cust-partner-logo {
   max-width: 100%;
-  max-height: 76px;
+  max-height: 62px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -619,24 +619,24 @@
 }
 
 .cust-partner-logo--tall {
-  max-height: 92px;
+  max-height: 76px;
 }
 
 @media (max-width: 768px) {
   .cust-partners-grid {
-    gap: 16px;
+    gap: 14px;
     padding: 0 16px;
   }
   .cust-partner-card {
-    flex: 1 1 calc(50% - 16px);
-    min-width: 160px;
-    height: 116px;
-    padding: 16px 20px;
+    flex: 1 1 calc(50% - 14px);
+    min-width: 150px;
+    height: 92px;
+    padding: 12px 16px;
   }
   .cust-partner-logo {
-    max-height: 74px;
+    max-height: 52px;
   }
   .cust-partner-logo--tall {
-    max-height: 88px;
+    max-height: 64px;
   }
 }
