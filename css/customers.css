@@ -566,3 +566,77 @@
     font-size: 1.85rem;
   }
 }
+
+/* ==========================================================
+   SIMPLE PARTNERS & CUSTOMERS LOGO GRID (3 + 2)
+   ========================================================== */
+.cust-partners-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 26px 32px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 14px auto 0;
+  padding: 0 24px;
+}
+
+.cust-partner-card {
+  flex: 0 1 calc(33.333% - 24px);
+  min-width: 280px;
+  max-width: 360px;
+  height: 144px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.cust-partner-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(242, 106, 10, 0.4);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+}
+
+.cust-partner-logo {
+  max-width: 100%;
+  max-height: 92px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cust-partner-logo--tall {
+  max-height: 110px;
+}
+
+@media (max-width: 768px) {
+  .cust-partners-grid {
+    gap: 16px;
+    padding: 0 16px;
+  }
+  .cust-partner-card {
+    flex: 1 1 calc(50% - 16px);
+    min-width: 160px;
+    height: 116px;
+    padding: 16px 20px;
+  }
+  .cust-partner-logo {
+    max-height: 74px;
+  }
+  .cust-partner-logo--tall {
+    max-height: 88px;
+  }
+}
