@@ -140,6 +140,18 @@
   color: var(--primary-accent);
 }
 
+.ans-tab-df .ans-df-brand {
+  font-weight: var(--fw-semibold);
+}
+
+.ans-tab-df .ans-df-design {
+  color: var(--text-head);
+}
+
+.ans-tab-df .ans-df-foundry {
+  color: #ff9933;
+}
+
 /* Animated Tapping Finger Cue on DesignFoundry Pill */
 .core-tap-cue {
   position: absolute;
@@ -782,4 +794,10 @@
   .df-cluster {
     flex-wrap: wrap;
   }
+}
+
+.ans-cta-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
 }
