@@ -15,91 +15,91 @@
             cat: "AI-ASSISTED ENGINEERING DESIGN",
             brief: "Industrial axial-flow fan used for moving high volumes of air at low-to-medium static pressures across ventilation, cooling towers, and exhaust ducting.",
             ease: "Eliminates days of manual blade camber calculation and drafting from scratch. Enter airflow (CFM) and static pressure—DesignFoundry computes aerodynamic velocity triangles, generates the mated 3D CAD assembly, and outputs fabrication drawings in under 2 minutes.",
-            pdf: "/leaflets/aryaman-axial-fan-leaflet.pdf"
+            pdf: "leaflets/aryaman-axial-fan-leaflet.pdf"
         },
         {
             title: "Cyclone Design Software",
             cat: "AI-ASSISTED ENGINEERING DESIGN",
             brief: "Centrifugal particulate separator used in industrial flue and process gas cleaning to extract dust and granules without filter media.",
             ease: "Stops engineers from manually solving Stairmand cut-point formulas. Solves collection efficiency curves, sizes cylinder/cone proportions, and exports flat sheet-metal unrolls and 3D models with one click.",
-            pdf: "/leaflets/aryaman-cyclone-leaflet.pdf"
+            pdf: "leaflets/aryaman-cyclone-leaflet.pdf"
         },
         {
             title: "Storage Tank Design Software",
             cat: "ENGINEERING DESIGN AUTOMATION",
             brief: "Cylindrical storage vessels designed to API 650 / IS 803 standards for bulk liquids, industrial chemicals, and process water handling.",
             ease: "Replaces hours of spreadsheet shell thickness checks and nozzle placement. Automatically calculates wind girders, roof truss geometry, and nozzle cutouts, generating manufacturing BOMs and unrolled plate profiles.",
-            pdf: "/leaflets/aryaman-storage-tank-leaflet.pdf"
+            pdf: "leaflets/aryaman-storage-tank-leaflet.pdf"
         },
         {
             title: "Belt Conveyor Design Software",
             cat: "ENGINEERING DESIGN AUTOMATION",
             brief: "Continuous bulk material transport system handling coal, cement, aggregates, and minerals over long horizontal spans and inclines.",
             ease: "Automates CEMA calculation standards: computes motor kW, belt tension, pulley diameters, and idler spacing, then outputs dynamic 3D truss assemblies directly into SolidWorks or Inventor.",
-            pdf: "/leaflets/aryaman-belt-conveyor-leaflet.pdf"
+            pdf: "leaflets/aryaman-belt-conveyor-leaflet.pdf"
         },
         {
             title: "Bucket Elevator Design Software",
             cat: "ENGINEERING DESIGN AUTOMATION",
             brief: "Vertical conveyor equipment designed for elevating powders, grains, and ores in compact, dust-tight vertical footprints.",
             ease: "Sizes head and boot pulleys, chain/belt pull, and motor torque automatically. Generates casing fabrication cut-lists and fully mated bucket assemblies with zero manual redrawing.",
-            pdf: "/leaflets/aryaman-bucket-elevator-leaflet.pdf"
+            pdf: "leaflets/aryaman-bucket-elevator-leaflet.pdf"
         },
         {
             title: "Wet Scrubber Design Software",
             cat: "AI-ASSISTED ENGINEERING DESIGN",
             brief: "Gas cleaning and air pollution control equipment utilizing liquid contact to capture acid fumes, toxic vapors, and fine dust.",
             ease: "Translates gas flow and pollutant concentration into optimal throat velocity, nozzle spray coverage, and demister sizing, generating verified vessel assemblies and piping layouts automatically.",
-            pdf: "/leaflets/aryaman-wet-scrubber-leaflet.pdf"
+            pdf: "leaflets/aryaman-wet-scrubber-leaflet.pdf"
         },
         {
             title: "Screw Conveyor Design Software",
             cat: "ENGINEERING DESIGN AUTOMATION",
             brief: "Enclosed helical screw transport system moving powders, granules, and sludges through troughs in process plants.",
             ease: "Computes screw RPM, volumetric loading, and shaft deflection in real time. Generates helical flight cutting templates and fully mated trough assemblies ready for fabrication.",
-            pdf: "/leaflets/aryaman-screw-conveyor-leaflet.pdf"
+            pdf: "leaflets/aryaman-screw-conveyor-leaflet.pdf"
         },
         {
             title: "Heat Exchanger – Fin Tube Type",
             cat: "THERMAL DESIGN AUTOMATION",
             brief: "Extended-surface heat exchanger designed for radiators, air coolers, and gas heating/cooling applications.",
             ease: "Solves heat duty, fin density, and pressure-drop curves. Auto-selects fin geometry and header passes, exporting complete 3D tube bundles and tube-sheet cut-lists in minutes.",
-            pdf: "/leaflets/aryaman-heat-exchanger-fin-tube-type-leaflet.pdf"
+            pdf: "leaflets/aryaman-heat-exchanger-fin-tube-type-leaflet.pdf"
         },
         {
             title: "Heat Exchanger – Shell & Tube Type",
             cat: "THERMAL DESIGN AUTOMATION",
             brief: "TEMA and ASME Section VIII code-compliant thermal exchanger for process plants, refineries, and power stations.",
             ease: "Eliminates manual tube layout drafting and baffle pitch calculations. Sizes the tube bundle, places mates dynamically, and outputs inspection-ready fabrication drawings with BOM.",
-            pdf: "/leaflets/aryaman-heat-exchanger-shell-tube-type-leaflet.pdf"
+            pdf: "leaflets/aryaman-heat-exchanger-shell-tube-type-leaflet.pdf"
         },
         {
             title: "Web Dryer Design Software",
             cat: "THERMAL & PROCESS AUTOMATION",
             brief: "Continuous drying chamber for sheet, film, paper, and textile web materials moving over heated rollers and air knives.",
             ease: "Solves complex moisture-removal and energy-balance equations. Converts line speed and moisture targets into drying zone chamber lengths and nozzle duct geometry in CAD.",
-            pdf: "/leaflets/aryaman-web-dryer-leaflet.pdf"
+            pdf: "leaflets/aryaman-web-dryer-leaflet.pdf"
         },
         {
             title: "Damper Design Software",
             cat: "ENGINEERING DESIGN AUTOMATION",
             brief: "Industrial multi-louver and butterfly dampers regulating or isolating air and flue gas flow in high-temperature ducting.",
             ease: "Sizes blade linkage, shaft diameters, and actuator torque from differential pressure specs. Generates complete multi-blade assemblies with kinematic linkage motion in CAD.",
-            pdf: "/leaflets/aryaman-damper-leaflet.pdf"
+            pdf: "leaflets/aryaman-damper-leaflet.pdf"
         },
         {
             title: "Ducting Design Automation",
             cat: "ENGINEERING DESIGN AUTOMATION",
             brief: "Heavy-duty ventilation and flue gas ducting networks with complex transitions, bends, and stiffening rings.",
             ease: "Automates transition geometry, expansion joints, and SMACNA stiffener spacing. Generates flat sheet-metal unrolls and bend tables directly for CNC cutting.",
-            pdf: "/leaflets/aryaman-ducting-leaflet.pdf"
+            pdf: "leaflets/aryaman-ducting-leaflet.pdf"
         },
         {
             title: "Sheet Metal Nesting Software",
             cat: "MANUFACTURING AUTOMATION",
             brief: "Plate layout optimization engine arranging multiple 2D CAD parts onto raw metal sheets to minimize cutting scrap.",
             ease: "Ingests batches of DXF parts and runs algorithmic multi-part nesting in seconds, maximizing plate utilization (88%+) and generating ready-to-cut CNC laser/plasma paths.",
-            pdf: "/leaflets/aryaman-sheet-metal-nesting-leaflet.pdf"
+            pdf: "leaflets/aryaman-sheet-metal-nesting-leaflet.pdf"
         }
     ];
 
@@ -443,7 +443,7 @@
                                     }
                                 });
                                 var targetEl = document.getElementById(hash);
-                                if (targetEl && (currentPath === "" || currentPath === "/")) {
+                                if (targetEl) {
                                     e.preventDefault();
                                     var header = document.querySelector("header.header-floating");
                                     var navOffset = header ? -(Math.round(header.getBoundingClientRect().bottom) + 12) : -92;

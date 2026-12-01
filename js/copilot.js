@@ -373,8 +373,8 @@ document.addEventListener("DOMContentLoaded", function () {
         function syncPoster() {
             var theme = document.documentElement.getAttribute("data-theme") || "dark";
             video.poster = theme === "light"
-                ? "/images/designsfoundry-video-poster.png"
-                : "/images/designsfoundry-video-poster-light.png";
+                ? "images/designsfoundry-video-poster.png"
+                : "images/designsfoundry-video-poster-light.png";
         }
 
         syncPoster();
