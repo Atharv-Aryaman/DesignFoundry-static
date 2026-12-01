@@ -44,13 +44,10 @@
         <div class="nav-capsule">
             <!-- Brand & 3D Logo -->
             <a href="#top" class="logo" aria-label="DesignFoundry, a part of Aryaman Technologies">
-                <img src="/images/designfoundry_df_monogram.svg" alt="DesignFoundry" class="app-logo light-logo"
-                    width="36" height="36" />
-                <img src="/images/designfoundry_df_monogram.svg" alt="DesignFoundry" class="app-logo dark-logo"
-                    width="36" height="36" />
-                <div class="logo-text">
-                    <b>Design<strong>Foundry</strong></b>
-                </div>
+                <img src="/images/designsfoundry-combined.png" alt="DesignsFoundry"
+                    class="app-logo app-logo-combined light-logo" />
+                <img src="/images/designsfoundry-combined-dark.png" alt="DesignsFoundry"
+                    class="app-logo app-logo-combined dark-logo" />
             </a>
 
             <!-- Navigation Links (Center Capsule) -->
@@ -64,15 +61,16 @@
                     <li><a href="/#customers">Customers</a></li>
                     <li><a href="/#about">About</a></li>
                     <li>
-                        <a href="/contact" class="btn btn-primary nav-btn-contact" id="navBookCallBtn">Book a Call</a>
+                        <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-primary nav-btn-contact" id="navBookCallBtn">Book a Call</a>
                     </li>
                 </ul>
             </nav>
 
             <!-- CTA Action (Mobile Book a Call + Sun-Moon Theme Toggle + Mobile Menu Toggle) -->
             <div class="nav-actions">
-                <a href="/contact" class="btn btn-primary nav-btn-contact nav-mobile-cta" id="mobileBookCallBtn">Book a
-                    Call</a>
+                <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary nav-btn-contact nav-mobile-cta" id="mobileBookCallBtn">Book a Call</a>
 
                 <!-- 21st.dev dhxwhy Sun-Moon Animated Theme Toggle -->
                 <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark/light theme"
@@ -118,7 +116,8 @@
                 <li><a href="/#customers">Customers</a></li>
                 <li><a href="/#about">About</a></li>
             </ul>
-            <a href="/contact" class="btn btn-primary mobile-drawer-cta" id="mobileDrawerBookBtn">
+            <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary mobile-drawer-cta" id="mobileDrawerBookBtn">
                 <i class="bi bi-calendar3"></i> Book a Call
             </a>
         </nav>
@@ -239,10 +238,10 @@
 
                     <!-- 5-Card Visual Engineering Process Flow with Hero-Style Glowing Arrows -->
                     <div class="prob-flow-row">
-                        <!-- Step 1: Sketch -->
+                        <!-- Step 1: Design Inputs -->
                         <div class="prob-flow-card">
-                            <img src="/images/prob_step1_sketch_v2.png"
-                                alt="Step 1: Sketch - Initial engineering sketch and parameters"
+                            <img src="/images/prob_step1_inputs_v2.png"
+                                alt="Step 1: Design Inputs - Tabular operating and equipment specifications"
                                 class="prob-flow-card-img" />
                         </div>
 
@@ -376,7 +375,7 @@
                         <!-- State A: Conventional 5-Step Process -->
                         <div class="ans-view ans-view-conv" aria-hidden="false">
                             <div class="conv-step">
-                                <i class="bi bi-pencil-square"></i>
+                                <i class="bi bi-pencil"></i>
                                 <span>Sketch</span>
                             </div>
                             <i class="bi bi-arrow-right conv-arrow" aria-hidden="true"></i>
@@ -639,7 +638,7 @@
                 <div class="glass-card cp-video-stage">
                     <div class="cp-video-topbar">
                         <div class="sim-title mono">
-                            <span class="pulse-dot"></span> BELT CONVEYOR
+                            <span class="pulse-dot"></span> AXIAL FAN
                             <span class="sim-demo-badge mono">HD VIDEO</span>
                         </div>
                         <button type="button" class="cp-fullscreen-btn mono" id="cpBtnFullscreen"
@@ -650,10 +649,10 @@
                     </div>
 
                     <div class="cp-video-frame">
-                        <video id="cpWorkflowVideo" class="cp-video-player" controls playsinline preload="metadata" /*
-                            poster="/images/designfoundry_df_monogram.svg" style="width:100%; height:100%; 
-                    object-fit:contain;"> */
-                            <source src="\videos\DesignsFoundry Video Main.mp4" type="video/mp4" />
+                        <video id="cpWorkflowVideo" class="cp-video-player" controls playsinline preload="metadata"
+                            poster="/images/designsfoundry-video-poster.png"
+                            style="width:100%; height:100%; object-fit:cover;">
+                            <source src="/videos/DesignsFoundry Video Main.mp4" type="video/mp4" />
                             <p class="mono text-muted" style="padding:20px;text-align:center;">
                                 Your browser does not support HTML5 video.
                             </p>
@@ -662,11 +661,16 @@
                 </div>
 
                 <!-- CTA: Discuss your design flow -->
-                <div class="cp-cta-block" style="display: flex; justify-content: center; margin-top: 36px;">
+                <!-- CTA: Discuss your design flow + Share Link -->
+                <div class="cp-cta-block"
+                    style="display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 36px;">
                     <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener noreferrer"
                         class="btn btn-primary">
                         <i class="bi bi-calendar3"></i> Discuss your design flow
                     </a>
+                    <button type="button" id="btnShareCopilot" class="btn btn-ghost">
+                        <i class="bi bi-share"></i> <span>Share Link</span>
+                    </button>
                 </div>
 
             </div>
@@ -1077,9 +1081,6 @@
                         class="btn btn-primary about-btn-cta">
                         <i class="bi bi-calendar3"></i> Discuss your design flow
                     </a>
-                    <a href="/contact" class="btn btn-ghost" style="padding: 10px 20px; font-size: 0.9rem;">
-                        <i class="bi bi-geo-alt"></i> Contact &amp; Office Details
-                    </a>
                 </div>
             </div>
         </section>
@@ -1259,8 +1260,9 @@
                 <button type="button" id="btnSendInquiryEmail" class="btn btn-primary">
                     <i class="bi bi-send"></i> Send Inquiry
                 </button>
-                <a href="/contact" class="btn btn-ghost" style="font-size: 0.85rem;">
-                    <i class="bi bi-geo-alt"></i> Full Contact Page &rarr;
+                <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-ghost" style="font-size: 0.85rem;">
+                    <i class="bi bi-calendar3"></i> Book a Call Directly &rarr;
                 </a>
             </div>
         </div>
@@ -1271,16 +1273,16 @@
         <div class="foot">
             <!-- Left: Brand & Legal -->
             <div class="foot-brand">
-                <div class="foot-logo mono">
-                    <span class="foot-dot"></span> DesignFoundry &middot; <span class="foot-sub">PARAMETRIC CAD
-                        COPILOT</span>
+                <div class="foot-logo" style="flex-wrap: wrap;">
+                    <span class="foot-dot"></span>
+                    <span>DesignsFoundry by <a href="https://www.aryamantechnologies.com" target="_blank"
+                            rel="noopener noreferrer" class="foot-link">Aryaman Technologies Private Limited</a> &copy;
+                        2026</span>
                 </div>
                 <p class="foot-legal">
-                    &copy; 2026 <a href="https://www.aryamantechnologies.com" target="_blank" rel="noopener noreferrer"
-                        class="foot-link">Aryaman Technologies Private Limited</a> &middot; Karvenagar, Pune &ndash;
-                    411052, India &middot;
-                    <br />
                     <span class="mono">CIN: U74999PN2018PTC175883</span>
+                    <br />
+                    Karvenagar, Pune &ndash; 411052, India
                 </p>
             </div>
 

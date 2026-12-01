@@ -421,40 +421,6 @@ section {
 }
 
 /* ==========================================================
-   NAVBAR DUAL THEME LOGO CONTROLLER
-========================================================== */
-
-.app-logo,
-.logo-img {
-  width: 36px !important;
-  height: 36px !important;
-  object-fit: contain !important;
-  flex-shrink: 0 !important;
-}
-
-.logo-text b {
-  font-size: var(--font-xl);
-}
-
-:root .light-logo,
-:root[data-theme="dark"] .light-logo {
-  display: none !important;
-}
-
-:root .dark-logo,
-:root[data-theme="dark"] .dark-logo {
-  display: block !important;
-}
-
-:root[data-theme="light"] .light-logo {
-  display: block !important;
-}
-
-:root[data-theme="light"] .dark-logo {
-  display: none !important;
-}
-
-/* ==========================================================
    SCROLL PROGRESS BAR & REVEALS
 ========================================================== */
 

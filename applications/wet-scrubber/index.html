@@ -44,11 +44,8 @@
         <div class="nav-capsule">
             <!-- Brand & 3D Logo -->
             <a href="#top" class="logo" aria-label="DesignFoundry, a part of Aryaman Technologies">
-                <img src="/images/designfoundry_df_monogram.svg" alt="DesignFoundry" class="app-logo light-logo" width="36" height="36" />
-                <img src="/images/designfoundry_df_monogram.svg" alt="DesignFoundry" class="app-logo dark-logo" width="36" height="36" />
-                <div class="logo-text">
-                    <b>Design<strong>Foundry</strong></b>
-                </div>
+                <img src="/images/designsfoundry-combined.png" alt="DesignsFoundry" class="app-logo app-logo-combined light-logo" />
+                <img src="/images/designsfoundry-combined-dark.png" alt="DesignsFoundry" class="app-logo app-logo-combined dark-logo" />
             </a>
 
             <!-- Navigation Links (Center Capsule) -->
@@ -62,14 +59,14 @@
                     <li><a href="/#customers">Customers</a></li>
                     <li><a href="/#about">About</a></li>
                     <li>
-                        <a href="/contact" class="btn btn-primary nav-btn-contact" id="navBookCallBtn">Book a Call</a>
+                        <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-btn-contact" id="navBookCallBtn">Book a Call</a>
                     </li>
                 </ul>
             </nav>
 
             <!-- CTA Action (Mobile Book a Call + Sun-Moon Theme Toggle + Mobile Menu Toggle) -->
             <div class="nav-actions">
-                <a href="/contact" class="btn btn-primary nav-btn-contact nav-mobile-cta" id="mobileBookCallBtn">Book a Call</a>
+                <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-btn-contact nav-mobile-cta" id="mobileBookCallBtn">Book a Call</a>
 
                 <!-- 21st.dev dhxwhy Sun-Moon Animated Theme Toggle -->
                 <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark/light theme"
@@ -115,7 +112,7 @@
                 <li><a href="/#customers">Customers</a></li>
                 <li><a href="/#about">About</a></li>
             </ul>
-            <a href="/contact" class="btn btn-primary mobile-drawer-cta" id="mobileDrawerBookBtn">
+            <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-drawer-cta" id="mobileDrawerBookBtn">
                 <i class="bi bi-calendar3"></i> Book a Call
             </a>
         </nav>
@@ -419,54 +416,55 @@
                 </dialog>
 
                 <!-- ASYNCHRONOUS INQUIRY GLASS MODAL (GLOBAL) -->
-                <dialog id="inquiryDialog" class="inquiry-dialog" aria-labelledby="inquiryTitle">
-                    <div class="inquiry-box">
-                        <div class="inquiry-head">
-                            <div class="mono eyebrow"><span class="pulse-dot"></span> DIRECT ENGINEERING INQUIRY</div>
-                            <h3 id="inquiryTitle">Discuss your Copilot</h3>
-                            <button type="button" class="pd-x" id="inquiryClose" aria-label="Close dialog">&times;</button>
-                        </div>
-            
-                        <div class="inquiry-body">
-                            <div class="inquiry-field">
-                                <label class="mono">01 : YOUR CAD PLATFORM *</label>
-                                <div class="inquiry-cad-chips">
-                                    <button type="button" class="cad-chip active" data-cad="SolidWorks">SolidWorks</button>
-                                    <button type="button" class="cad-chip" data-cad="Autodesk Inventor">Inventor</button>
-                                    <button type="button" class="cad-chip" data-cad="PTC Creo">PTC Creo</button>
-                                    <button type="button" class="cad-chip" data-cad="Siemens NX">Siemens NX</button>
-                                    <button type="button" class="cad-chip" data-cad="Other">Other</button>
-                                </div>
-                                <input type="text" id="inquiryOtherCad" class="inquiry-input"
-                                       style="display: none; margin-top: 6px;"
-                                       placeholder="Specify your CAD platform (e.g. CATIA, AutoCAD, Solid Edge...)" />
-                            </div>
+    <dialog id="inquiryDialog" class="inquiry-dialog" aria-labelledby="inquiryTitle">
+        <div class="inquiry-box">
+            <div class="inquiry-head">
+                <div class="mono eyebrow"><span class="pulse-dot"></span> DIRECT ENGINEERING INQUIRY</div>
+                <h3 id="inquiryTitle">Discuss your Copilot</h3>
+                <button type="button" class="pd-x" id="inquiryClose" aria-label="Close dialog">&times;</button>
+            </div>
 
-                            <div class="inquiry-field">
-                                <label class="mono" for="inquiryEquipment">02 : EQUIPMENT / PRODUCT TO AUTOMATE *</label>
-                                <input type="text" id="inquiryEquipment" class="inquiry-input" required
-                                       placeholder="e.g. Centrifugal Fan, Conveyor, Heat Exchanger..." />
-                            </div>
-
-                            <div class="inquiry-field">
-                                <label class="mono" for="inquiryEmail">03 : YOUR EMAIL ADDRESS *</label>
-                                <input type="email" id="inquiryEmail" class="inquiry-input" required
-                                       placeholder="you@company.com" />
-                            </div>
-                        </div>
-
-                        <div class="inquiry-foot">
-                            <button type="button" id="btnSendInquiryEmail" class="btn btn-primary">
-                                <i class="bi bi-send"></i> Send Inquiry
-                            </button>
-                            <a href="/contact" class="btn btn-ghost" style="font-size: 0.85rem;">
-                                <i class="bi bi-geo-alt"></i> Full Contact Page &rarr;
-                            </a>
-                        </div>
+            <div class="inquiry-body">
+                <div class="inquiry-field">
+                    <label class="mono">01 : YOUR CAD PLATFORM *</label>
+                    <div class="inquiry-cad-chips">
+                        <button type="button" class="cad-chip active" data-cad="SolidWorks">SolidWorks</button>
+                        <button type="button" class="cad-chip" data-cad="Autodesk Inventor">Inventor</button>
+                        <button type="button" class="cad-chip" data-cad="PTC Creo">PTC Creo</button>
+                        <button type="button" class="cad-chip" data-cad="Siemens NX">Siemens NX</button>
+                        <button type="button" class="cad-chip" data-cad="Other">Other</button>
                     </div>
-                </dialog>
+                    <input type="text" id="inquiryOtherCad" class="inquiry-input"
+                        style="display: none; margin-top: 6px;"
+                        placeholder="Specify your CAD platform (e.g. CATIA, AutoCAD, Solid Edge...)" />
+                </div>
 
-                <!-- CLEAN UNIFIED FOOTER -->
+                <div class="inquiry-field">
+                    <label class="mono" for="inquiryEquipment">02 : EQUIPMENT / PRODUCT TO AUTOMATE *</label>
+                    <input type="text" id="inquiryEquipment" class="inquiry-input" required
+                        placeholder="e.g. Centrifugal Fan, Conveyor, Heat Exchanger..." />
+                </div>
+
+                <div class="inquiry-field">
+                    <label class="mono" for="inquiryEmail">03 : YOUR EMAIL ADDRESS *</label>
+                    <input type="email" id="inquiryEmail" class="inquiry-input" required
+                        placeholder="you@company.com" />
+                </div>
+            </div>
+
+            <div class="inquiry-foot">
+                <button type="button" id="btnSendInquiryEmail" class="btn btn-primary">
+                    <i class="bi bi-send"></i> Send Inquiry
+                </button>
+                <a href="https://outlook.office.com/bookwithme/" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-ghost" style="font-size: 0.85rem;">
+                    <i class="bi bi-calendar3"></i> Book a Call Directly &rarr;
+                </a>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- CLEAN UNIFIED FOOTER -->
                 <footer class="site-footer">
                     <div class="foot">
                         <!-- Left: Brand & Legal -->
@@ -526,7 +524,7 @@
                     <script src="/js/foundation.js"></script>
                     <script src="/js/customers.js"></script>
                     <script src="/js/about.js"></script>
-                    <script src="/js/contact.js"></script>
+    <script src="/js/contact.js"></script>
                     <script src="/js/cad-viewer.js"></script></body>
 
             </html>

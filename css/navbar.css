@@ -42,8 +42,8 @@ header.header-floating {
 ========================================== */
 .app-logo,
 .logo-img {
-  width: 36px;
-  height: 36px;
+  width: 25px;
+  height: 25px;
   object-fit: contain;
   flex-shrink: 0;
   display: block;
@@ -52,9 +52,14 @@ header.header-floating {
     filter var(--transition-fast);
 }
 
+.app-logo-combined {
+  width: auto;
+  height: 28px;
+}
+
 .logo:hover .app-logo,
 .logo:hover .logo-img {
-  transform: scale(1.06);
+  transform: scale(1.03);
   filter: drop-shadow(0 0 10px rgba(242, 106, 10, 0.5));
 }
 
@@ -178,7 +183,11 @@ header.header-floating {
 /* Contact Us Primary Nav Button */
 .nav-links a.nav-btn-contact,
 :root[data-theme="light"] .nav-links a.nav-btn-contact {
-  background: linear-gradient(180deg, #ff8229 0%, var(--primary-accent) 100%) !important;
+  background: linear-gradient(
+    180deg,
+    #ff8229 0%,
+    var(--primary-accent) 100%
+  ) !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   font-weight: var(--fw-semibold) !important;
@@ -192,7 +201,11 @@ header.header-floating {
 .nav-links a.nav-btn-contact:hover,
 :root[data-theme="light"] .nav-links a.nav-btn-contact:hover {
   transform: translateY(-1px);
-  background: linear-gradient(180deg, #ff9145 0%, var(--primary-accent-hover) 100%) !important;
+  background: linear-gradient(
+    180deg,
+    #ff9145 0%,
+    var(--primary-accent-hover) 100%
+  ) !important;
   box-shadow: 0 4px 14px rgba(242, 106, 10, 0.5) !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
@@ -213,8 +226,6 @@ header.header-floating {
   gap: var(--space-sm);
   flex-shrink: 0;
 }
-
-
 
 /* ==========================================================
    21st.dev @dhxwhy SUN-MOON THEME TOGGLE
@@ -323,7 +334,11 @@ header.header-floating {
 
 .nav-mobile-cta {
   display: none;
-  background: linear-gradient(180deg, #ff8229 0%, var(--primary-accent) 100%) !important;
+  background: linear-gradient(
+    180deg,
+    #ff8229 0%,
+    var(--primary-accent) 100%
+  ) !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   font-weight: var(--fw-semibold) !important;
@@ -519,6 +534,11 @@ header.header-floating {
   .logo-img {
     width: 30px;
     height: 30px;
+  }
+
+  .app-logo-combined {
+    width: auto;
+    height: 22px;
   }
 
   .nav-mobile-cta {

@@ -556,8 +556,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 btnSend.disabled = true;
                 btnSend.innerHTML = '<i class="bi bi-envelope-open"></i> Opening Email...';
 
-                // Static site handler: opens the user's email client with pre-filled inquiry details.
-                // To use a silent form backend instead (e.g., Formspree or Web3Forms), replace this block with a fetch() POST.
                 var subject = "[DesignFoundry Lead] " + eqVal + " — " + chosenCad;
                 var body =
                     "Hello Aryaman Engineering Team,\n\n" +

@@ -160,7 +160,7 @@
             // Direct Meeting Booking Link (reads Microsoft Bookings URL from _Layout data attribute)
             var elTalk = document.getElementById("pdTalk");
             if (elTalk) {
-                var bookingUrl = elTalk.getAttribute("data-booking-url") || "/contact";
+                var bookingUrl = elTalk.getAttribute("data-booking-url") || "https://outlook.office.com/bookwithme/";
                 elTalk.setAttribute("href", bookingUrl);
                 elTalk.setAttribute("target", "_blank");
                 elTalk.setAttribute("rel", "noopener noreferrer");
